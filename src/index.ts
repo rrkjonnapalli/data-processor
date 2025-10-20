@@ -1,7 +1,11 @@
-import { Elysia } from "elysia";
+import { initialize, shutdownHandler, unknownHandler } from "@core/init";
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
+process.on("SIGINT", () => shutdownHandler("SIGINT"));
+process.on("SIGTERM", () => shutdownHandler("SIGTERM"));
+process.on('uncaughtException', unknownHandler);
+process.on('unhandledRejection', unknownHandler);
 
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+initialize().catch((error) => {
+	console.error('Unhandled initialization error:', error);
+	process.exit(1);
+});

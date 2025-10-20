@@ -1,15 +1,22 @@
 {
-  "name": "hcc-carrier",
-  "version": "1.0.50",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
-  },
-  "dependencies": {
-    "elysia": "latest"
-  },
-  "devDependencies": {
-    "bun-types": "latest"
-  },
-  "module": "src/index.js"
+	"name": "data-processor",
+	"version": "1.0.50",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"dev": "bun run --watch src/index.ts",
+		"lint": "biome check --write ."
+	},
+	"dependencies": {
+		"@fluvio/client": "^0.14.9",
+		"elysia": "latest",
+		"lodash": "^4.17.21",
+		"mongodb": "^6.20.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.6",
+		"@types/lodash": "^4.17.20",
+		"bun-types": "latest",
+		"typescript": "^5.9.3"
+	},
+	"module": "src/index.js"
 }
